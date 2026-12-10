@@ -1,53 +1,145 @@
 # Predictive Maintenance AI
 
-A machine-learning project to estimate the risk of industrial machine failure from sensor and operating-condition data.
+A machine learning project that uses machine sensor data to predict the possibility of machine failure.
 
-## Project status
-**Starter repository** — dataset exploration, preprocessing, model training, evaluation, and prediction workflow will be added step by step.
+The project explores sensor readings, compares classification models, and provides a Streamlit dashboard to test different operating conditions.
 
-## Objectives
-- Explore machine sensor data.
-- Clean and prepare features for machine-learning models.
-- Train classification models to predict machine failure.
-- Evaluate performance using precision, recall, F1-score, and a confusion matrix.
-- Save a reusable model and generate predictions.
+## Project Overview
 
-## Planned technology
-- Python 3.11+
-- pandas, NumPy
-- scikit-learn
-- matplotlib, seaborn
-- joblib
+Unexpected machine failures can lead to production delays and maintenance costs. Predictive maintenance uses machine data to identify possible failure risks before they occur.
 
-## Repository structure
+This project uses the AI4I 2020 Predictive Maintenance Dataset to build and test a machine failure classification system.
+
+## Dataset
+
+- **Source:** UCI AI4I 2020 Predictive Maintenance Dataset
+- **Records:** 10,000
+- **Features:** 14 columns
+- **Target:** Machine failure (`Machine failure`)
+
+The dataset contains machine operating information such as:
+
+- Air temperature
+- Process temperature
+- Rotational speed
+- Torque
+- Tool wear
+
+The dataset is synthetic and intended for research and experimentation.
+
+## Work Completed
+
+- Explored the dataset and checked data quality.
+- Analysed machine failure distribution and sensor readings.
+- Prepared sensor features for model training.
+- Trained and compared Random Forest and Logistic Regression classifiers.
+- Evaluated models using accuracy, precision, recall, F1-score and confusion matrices.
+- Studied feature importance.
+- Tested different prediction thresholds.
+- Saved trained models for reuse.
+- Developed an interactive Streamlit dashboard.
+
+## Models
+
+Two classification algorithms were tested:
+
+1. Random Forest Classifier
+2. Logistic Regression
+
+The models were evaluated with a focus on identifying machine failures, including the effect of class imbalance.
+
+## Dashboard
+
+The Streamlit dashboard allows users to:
+
+- Enter machine sensor readings.
+- Adjust the prediction threshold.
+- View the estimated failure probability.
+- See a machine failure risk alert.
+- Explore dataset statistics and visualisations.
+
+## Technologies Used
+
+- Python 3.11
+- Pandas and NumPy
+- Scikit-learn
+- Matplotlib and Seaborn
+- Joblib
+- Streamlit
+- Plotly
+- Jupyter Notebook
+
+## Project Structure
+
 ```text
 Predictive-Maintenance-AI/
-├── data/              # Dataset files (keep large/private data out of Git)
-├── notebooks/         # Exploratory analysis and experiments
-├── reports/           # Evaluation outputs and charts
-├── src/               # Reusable project code
-├── .gitignore
+│
+├── data/
+│   └── ai4i2020.csv
+│
+├── models/
+│   ├── random_forest.joblib
+│   └── logistic_regression.joblib
+│
+├── notebooks/
+├── reports/
+├── src/
+│   ├── __init__.py
+│   └── train.py
+│
+├── app.py
 ├── requirements.txt
+├── .gitignore
 └── README.md
 ```
 
 ## Setup
+
+Clone the repository:
+
+```bash
+git clone https://github.com/raghavsomani617-commits/Predictive-Maintenance-AI.git
+
+cd Predictive-Maintenance-AI
+```
+
+Create and activate a virtual environment:
+
 ```bash
 python3.11 -m venv venv
 source venv/bin/activate
-python -m pip install --upgrade pip
-python -m pip install -r requirements.txt
 ```
 
-## Dataset
-The project will use a clearly documented machine-sensor dataset. Do not treat generated or demonstration data as real industrial evidence.
+Install dependencies:
 
-## Planned workflow
-1. Dataset understanding and exploratory data analysis.
-2. Data validation and preprocessing.
-3. Baseline classification model.
-4. Model comparison and evaluation.
-5. Prediction interface and documentation.
+```bash
+pip install -r requirements.txt
+```
 
-## Important note
-This project is for educational and experimental purposes. Predictions are decision-support signals, not guarantees of machine failure or a replacement for qualified maintenance inspections.
+## Run the Dashboard
+
+The dashboard expects the dataset and trained Random Forest model at these locations:
+
+```text
+data/ai4i2020.csv
+models/random_forest.joblib
+```
+
+These files are kept out of the Git repository. Place the corresponding local files in these folders before running:
+
+```bash
+streamlit run app.py
+```
+
+## Limitations
+
+- The dataset is synthetic and does not represent actual factory operating records.
+- Predictions are estimates based on the available training data.
+- A predicted failure risk is not confirmation that a machine will fail.
+- Real-world use would require testing with actual industrial data.
+
+## Author
+
+**Raghav Somani**
+
+B.Tech – Robotics and Artificial Intelligence

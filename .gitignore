@@ -1,0 +1,13 @@
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+.DS_Store
+.ipynb_checkpoints/
+.env
+*.joblib
+*.pkl
+data/*.csv
+!data/.gitkeep
+reports/*
+!reports/.gitkeep
